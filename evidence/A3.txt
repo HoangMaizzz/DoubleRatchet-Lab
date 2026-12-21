@@ -1,0 +1,30 @@
+A3 - Git history through delivery milestone v7
+Author displayed in Git: HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>
+Recorded from Git after the actual lab run with AI assistance.
+The log covers implementation and verification. The appendices follow as a documentation commit.
+
+$ git log v7 --graph --decorate --date=iso-strict --pretty=format:"%h %ad %an %cn%d %s"
+* f58a9fe 2026-12-22T02:27:04+07:00 HoangMaizzz HoangMaizzz (HEAD -> main, tag: v7) docs: package six answers and the isolated verification records
+* 2a30da8 2026-12-22T02:25:00+07:00 HoangMaizzz HoangMaizzz (tag: v6) feat: authenticate late messages with a bounded cache of skipped keys
+* 7bde4c1 2026-12-22T02:24:46+07:00 HoangMaizzz HoangMaizzz test: reproduce genuine late delivery on the in-order version
+* 07e02f6 2026-12-22T02:24:42+07:00 HoangMaizzz HoangMaizzz (tag: v5) test: record all selected in-order starter cases
+* f5e81f7 2026-12-22T02:24:32+07:00 HoangMaizzz HoangMaizzz (tag: v4) test: check message keys, rollback at DH changes and contact isolation
+* 5c875f4 2026-12-22T02:24:28+07:00 HoangMaizzz HoangMaizzz (tag: v3) test: validate the five-message locker conversation
+* d341b3a 2026-12-22T02:24:27+07:00 HoangMaizzz HoangMaizzz feat: authenticate and receive in-order packets
+* b98709b 2026-12-22T02:24:24+07:00 HoangMaizzz HoangMaizzz feat: generate an authenticated packet
+* 4958044 2026-12-22T02:24:22+07:00 HoangMaizzz HoangMaizzz (tag: v2) feat: initialize participant sessions and derive both DH chains
+* 0282d68 2026-12-22T02:24:20+07:00 HoangMaizzz HoangMaizzz feat: derive a message key and the next chain key
+* 6f5b10a 2026-12-22T02:24:18+07:00 HoangMaizzz HoangMaizzz (tag: v1) feat: verify contact certificates before saving them
+* 198e52d 2026-12-22T02:24:15+07:00 HoangMaizzz HoangMaizzz feat: generate a public certificate and retain the private identity
+* 856e410 2026-12-22T02:24:11+07:00 HoangMaizzz HoangMaizzz test: set up a Windows runner for the participant-side tests
+* 53e400e 2026-12-22T02:24:10+07:00 HoangMaizzz HoangMaizzz (tag: v0) chore: import the untouched lab starter
+
+Tag | date | tagger | verification milestone
+v0 | 2026-12-22T02:24:11+07:00 | HoangMaizzz | Original version extracted from the provided ZIP
+v1 | 2026-12-22T02:24:18+07:00 | HoangMaizzz | Three starter certificate tests pass
+v2 | 2026-12-22T02:24:22+07:00 | HoangMaizzz | Session agreement observed in both directions
+v3 | 2026-12-22T02:24:28+07:00 | HoangMaizzz | Both directions and the five-message trace match the prediction
+v4 | 2026-12-22T02:24:32+07:00 | HoangMaizzz | Four local observations verify specific implementation invariants
+v5 | 2026-12-22T02:24:42+07:00 | HoangMaizzz | 14 selected in-order starter cases passed
+v6 | 2026-12-22T02:25:00+07:00 | HoangMaizzz | 16 selected starter tests and 10 supplemental tests pass
+v7 | 2026-12-22T02:27:05+07:00 | HoangMaizzz | Final isolated regression and lab deliverables
