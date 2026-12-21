@@ -21,6 +21,8 @@ from lib import (
 )
 
 class MessengerClient:
+    MAX_SKIPPED = 32
+
     def __init__(self, cert_authority_public_key: bytes, gov_public_key: bytes):
         """
         The certificate authority DSA public key is used to
@@ -93,6 +95,7 @@ class MessengerClient:
             "ns": 0,
             "nr": 0,
             "pn": 0,
+            "skipped": {},
         }
         if sending:
             state["local"] = generate_eg()
@@ -157,23 +160,49 @@ class MessengerClient:
             if type(value) is not int or not (0 <= value < 2**64):
                 raise ValueError("Invalid message counter")
 
+    def _buffer_skipped(self, state: dict, until: int) -> None:
+        """Save individual skipped keys without keeping old chain keys."""
+        gap = until - state["nr"]
+        if gap < 0:
+            raise ValueError("Out-of-order or replayed message")
+        if gap > self.MAX_SKIPPED:
+            raise ValueError("Message is too far ahead")
+        if gap and state["recv_chain"] is None:
+            raise ValueError("Missing receiving chain")
+        pending = state["skipped"]
+        while state["nr"] < until:
+            if len(pending) == self.MAX_SKIPPED:
+                del pending[next(iter(pending))]
+            message_key, state["recv_chain"] = self._advance_chain(state["recv_chain"])
+            pending[(state["peer"], state["nr"])] = message_key
+            state["nr"] += 1
+
     def receive_message(self, name: str, message: tuple[dict, tuple[bytes, bytes]]) -> str:
-        """Authenticate an in-order message before installing the new state."""
+        """Authenticate a message before updating chains or the skipped-key cache."""
         header, ciphertext = message
         self._validate_header(header)
         previous = self.conns.get(name)
-        state = previous.copy() if previous is not None else self._start_session(name, sending=False)
-        if header["dh"] != state["peer"]:
-            if header["pn"] != state["nr"] or header["n"] != 0:
-                raise ValueError("Out-of-order message at ratchet boundary")
-            self._receive_ratchet(state, header["dh"])
-        if header["n"] != state["nr"] or state["recv_chain"] is None:
-            raise ValueError("Out-of-order or replayed message")
-        message_key, next_chain = self._advance_chain(state["recv_chain"])
+        if previous is None:
+            state = self._start_session(name, sending=False)
+        else:
+            state = dict(previous, skipped=previous["skipped"].copy())
+
+        key_id = (header["dh"], header["n"])
+        pending = state["skipped"]
+        if key_id in pending:
+            message_key = pending.pop(key_id)
+        else:
+            if header["dh"] != state["peer"]:
+                self._buffer_skipped(state, header["pn"])
+                self._receive_ratchet(state, header["dh"])
+            self._buffer_skipped(state, header["n"])
+            if state["recv_chain"] is None:
+                raise ValueError("Missing receiving chain")
+            message_key, state["recv_chain"] = self._advance_chain(state["recv_chain"])
+            state["nr"] += 1
+
         plaintext = decrypt_with_gcm(
             message_key, ciphertext, header["receiver_iv"], self._header_data(header)
         )
-        state["recv_chain"] = next_chain
-        state["nr"] += 1
         self.conns[name] = state
         return plaintext

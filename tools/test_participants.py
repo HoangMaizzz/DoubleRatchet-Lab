@@ -141,5 +141,40 @@ class ParticipantCases(unittest.TestCase):
         print("Old chain -> 1; new chain -> 3; old chain -> late packet 2.", flush=True)
 
 
+    def test_late_key_survives_bad_tag(self):
+        first = self.alice.send_message("bob", "Tin 1")
+        second = self.alice.send_message("bob", "Tin 2")
+        self.assertEqual(self.bob.receive_message("alice", second), "Tin 2")
+        header, (ciphertext, tag) = first
+        with self.assertRaises(ValueError):
+            self.bob.receive_message("alice", (header, (ciphertext, tag[:-1])))
+        self.assertEqual(len(self.bob.conns["alice"]["skipped"]), 1)
+        self.assertEqual(self.bob.receive_message("alice", first), "Tin 1")
+        self.assertEqual(len(self.bob.conns["alice"]["skipped"]), 0)
+
+    def test_skip_budget_and_retry(self):
+        next_packet = self.alice.send_message("bob", "Tin đầu")
+        header, ciphertext = next_packet
+        distant = dict(header, n=MessengerClient.MAX_SKIPPED + 1)
+        with self.assertRaises(ValueError):
+            self.bob.receive_message("alice", (distant, ciphertext))
+        self.assertNotIn("alice", self.bob.conns)
+        self.assertEqual(self.bob.receive_message("alice", next_packet), "Tin đầu")
+
+    def test_cache_capacity(self):
+        limit = MessengerClient.MAX_SKIPPED
+        packets = [self.alice.send_message("bob", f"Tin {i}") for i in range(limit + 4)]
+        self.assertEqual(self.bob.receive_message("alice", packets[limit]), f"Tin {limit}")
+        self.assertEqual(len(self.bob.conns["alice"]["skipped"]), limit)
+        self.assertEqual(
+            self.bob.receive_message("alice", packets[limit + 3]), f"Tin {limit + 3}"
+        )
+        self.assertEqual(len(self.bob.conns["alice"]["skipped"]), limit)
+        with self.assertRaises(ValueError):
+            self.bob.receive_message("alice", packets[0])
+        self.assertEqual(self.bob.receive_message("alice", packets[2]), "Tin 2")
+        print(f"Cache stays at {limit} entries; oldest skipped keys are evicted.", flush=True)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
