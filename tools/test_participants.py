@@ -120,5 +120,26 @@ class ParticipantCases(unittest.TestCase):
         print("Both READY packets read in their own contact context.", flush=True)
 
 
+    def test_delivery_312(self):
+        packets = [self.alice.send_message("bob", f"Tin {i}") for i in (1, 2, 3)]
+        for i in (3, 1, 2):
+            self.assertEqual(self.bob.receive_message("alice", packets[i - 1]), f"Tin {i}")
+            print(f"Received {i}", flush=True)
+        with self.assertRaises(ValueError):
+            self.bob.receive_message("alice", packets[0])
+
+    def test_late_across_ratchet(self):
+        first = self.alice.send_message("bob", "Tin 1")
+        second = self.alice.send_message("bob", "Tin 2")
+        self.assertEqual(self.bob.receive_message("alice", first), "Tin 1")
+        reply = self.bob.send_message("alice", "Đã nhận")
+        self.assertEqual(self.alice.receive_message("bob", reply), "Đã nhận")
+        third = self.alice.send_message("bob", "Tin 3")
+        self.assertNotEqual(first[0]["dh"], third[0]["dh"])
+        self.assertEqual(self.bob.receive_message("alice", third), "Tin 3")
+        self.assertEqual(self.bob.receive_message("alice", second), "Tin 2")
+        print("Old chain -> 1; new chain -> 3; old chain -> late packet 2.", flush=True)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
