@@ -48,18 +48,19 @@ class MessengerClient:
         return {"username": username, "public": self._identity_keys["public"]}
 
     def receive_certificate(self, certificate: dict, signature: bytes) -> None:
-        """
-        Receive and store another user's certificate.
-
-        Inputs:
-            certificate: dict
-            signature: bytes
-
-        Returns:
-            None
-        """
-        raise NotImplementedError("not implemented!")
-
+        """Verify the CA signature before saving a contact's public key."""
+        if not verify_with_ecdsa(self.ca_public_key, str(certificate), signature):
+            raise ValueError("Tampering detected!")
+        username = certificate.get("username")
+        public_key = certificate.get("public")
+        if not isinstance(username, str) or not username:
+            raise ValueError("Invalid certificate username")
+        if not isinstance(public_key, bytes):
+            raise ValueError("Invalid certificate public key")
+        previous = self.certs.get(username)
+        if previous is not None and previous["public"] != public_key:
+            raise ValueError("Contact key changed; create a new session explicitly")
+        self.certs[username] = {"username": username, "public": public_key}
 
     def send_message(self, name: str, plaintext: str) -> tuple[dict, tuple[bytes, bytes]]:
         """
