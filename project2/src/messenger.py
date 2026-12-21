@@ -143,18 +143,37 @@ class MessengerClient:
         self.conns[name] = dict(state, send_chain=next_chain, ns=state["ns"] + 1)
         return header, ciphertext
 
+    @staticmethod
+    def _validate_header(header: dict) -> None:
+        """Reject malformed headers before using them to derive keys."""
+        if type(header) is not dict or set(header) != {"dh", "n", "pn", "receiver_iv"}:
+            raise ValueError("Invalid message header")
+        if not isinstance(header["dh"], bytes) or not (1 <= len(header["dh"]) <= 256):
+            raise ValueError("Invalid ratchet public key")
+        if not isinstance(header["receiver_iv"], bytes) or len(header["receiver_iv"]) != 16:
+            raise ValueError("Invalid message IV")
+        for field in ("n", "pn"):
+            value = header[field]
+            if type(value) is not int or not (0 <= value < 2**64):
+                raise ValueError("Invalid message counter")
+
     def receive_message(self, name: str, message: tuple[dict, tuple[bytes, bytes]]) -> str:
-        """
-        Decrypt a message received from another user.
-
-        Inputs:
-            name: str
-            message: tuple(dict, tuple(bytes, bytes))
-
-        Returns:
-            plaintext: str
-        """
-        raise NotImplementedError("not implemented!")
+        """Authenticate an in-order message before installing the new state."""
         header, ciphertext = message
-        plaintext = ""
+        self._validate_header(header)
+        previous = self.conns.get(name)
+        state = previous.copy() if previous is not None else self._start_session(name, sending=False)
+        if header["dh"] != state["peer"]:
+            if header["pn"] != state["nr"] or header["n"] != 0:
+                raise ValueError("Out-of-order message at ratchet boundary")
+            self._receive_ratchet(state, header["dh"])
+        if header["n"] != state["nr"] or state["recv_chain"] is None:
+            raise ValueError("Out-of-order or replayed message")
+        message_key, next_chain = self._advance_chain(state["recv_chain"])
+        plaintext = decrypt_with_gcm(
+            message_key, ciphertext, header["receiver_iv"], self._header_data(header)
+        )
+        state["recv_chain"] = next_chain
+        state["nr"] += 1
+        self.conns[name] = state
         return plaintext
