@@ -60,5 +60,65 @@ class ParticipantCases(unittest.TestCase):
         print("Invalid packet -> unchanged; valid retry -> read; replay -> rejected.")
 
 
+    def test_equal_plaintext_advances_message_key(self):
+        # Observe only equality in a local test. Never log key material.
+        from unittest.mock import patch
+        import messenger
+
+        original_encrypt = messenger.encrypt_with_gcm
+        used = []
+
+        def observe(key, plaintext, iv, authenticated_data):
+            used.append(key)
+            return original_encrypt(key, plaintext, iv, authenticated_data)
+
+        with patch.object(messenger, "encrypt_with_gcm", side_effect=observe):
+            packets = [self.alice.send_message("bob", "READY") for _ in range(2)]
+        self.assertEqual(len(used), 2)
+        self.assertNotEqual(used[0], used[1])
+        self.assertNotEqual(packets[0][0]["receiver_iv"], packets[1][0]["receiver_iv"])
+        self.assertEqual([self.bob.receive_message("alice", packet) for packet in packets],
+                         ["READY", "READY"])
+        print("Same plaintext; independently observed distinct message keys and IVs.", flush=True)
+
+    def test_bad_packet_at_ratchet_boundary(self):
+        initial = self.alice.send_message("bob", "Start")
+        self.assertEqual(self.bob.receive_message("alice", initial), "Start")
+        reply = self.bob.send_message("alice", "Reply")
+        self.assertEqual(self.alice.receive_message("bob", reply), "Reply")
+        packet = self.alice.send_message("bob", "New chain")
+        self.assertNotEqual(initial[0]["dh"], packet[0]["dh"])
+        header, (body, tag) = packet
+        from copy import deepcopy
+        before = deepcopy(self.bob.conns["alice"])
+        invalid_tag = bytes([tag[0] ^ 1]) + tag[1:]
+        with self.assertRaises(ValueError):
+            self.bob.receive_message("alice", (header, (body, invalid_tag)))
+        self.assertEqual(self.bob.conns["alice"], before)
+        self.assertEqual(self.bob.receive_message("alice", packet), "New chain")
+        print("Bad tag at a genuine DH change: old state retained; authentic retry read.", flush=True)
+
+    def test_same_ready_separate_contact_contexts(self):
+        # Fresh local fixtures, with the same trusted CA for all three clients.
+        ca = generate_ecdsa()
+        alice, bob, claire = (MessengerClient(ca["public"], b"") for _ in range(3))
+        clients = {"alice": alice, "bob": bob, "claire": claire}
+        certs = {name: client.generate_certificate(name) for name, client in clients.items()}
+        for me, client in clients.items():
+            for name, cert in certs.items():
+                if name != me:
+                    signature = sign_with_ecdsa(ca["private"], str(cert))
+                    client.receive_certificate(cert, signature)
+        packet_from_bob = bob.send_message("alice", "READY")
+        packet_from_claire = claire.send_message("alice", "READY")
+        with self.assertRaises(ValueError):
+            alice.receive_message("claire", packet_from_bob)
+        self.assertEqual(alice.conns, {})
+        self.assertEqual(alice.receive_message("claire", packet_from_claire), "READY")
+        self.assertEqual(alice.receive_message("bob", packet_from_bob), "READY")
+        self.assertIsNot(alice.conns["bob"], alice.conns["claire"])
+        print("Both READY packets read in their own contact context.", flush=True)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
