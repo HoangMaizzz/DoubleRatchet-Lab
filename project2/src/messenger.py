@@ -69,6 +69,52 @@ class MessengerClient:
         next_chain_key = hmac_to_hmac_key(chain_key, "IT4010E/chain-key")
         return message_key, next_chain_key
 
+    @staticmethod
+    def _advance_root(
+        root_key: bytes, local_private: bytes, peer_public: bytes
+    ) -> tuple[bytes, bytes]:
+        """Return a new root key and a chain key from a DH step."""
+        shared = compute_dh(local_private, peer_public)
+        return hkdf(shared, root_key, "IT4010E/root-key")
+
+    def _start_session(self, name: str, *, sending: bool) -> dict:
+        """Build an initial state from the two certified identity keys."""
+        if self._identity_keys is None or name not in self.certs:
+            raise ValueError("Both identity and verified contact certificate are required")
+        peer_identity = self.certs[name]["public"]
+        root_key = compute_dh(self._identity_keys["private"], peer_identity)
+        state = {
+            "root": root_key,
+            "local": self._identity_keys,
+            "peer": None,
+            "send_chain": None,
+            "recv_chain": None,
+            "ns": 0,
+            "nr": 0,
+            "pn": 0,
+        }
+        if sending:
+            state["local"] = generate_eg()
+            state["peer"] = peer_identity
+            state["root"], state["send_chain"] = self._advance_root(
+                root_key, state["local"]["private"], peer_identity
+            )
+        return state
+
+    def _receive_ratchet(self, state: dict, peer_ratchet: bytes) -> None:
+        """Derive both chains in a candidate state after a peer DH change."""
+        state["pn"] = state["ns"]
+        state["ns"] = 0
+        state["nr"] = 0
+        state["peer"] = peer_ratchet
+        state["root"], state["recv_chain"] = self._advance_root(
+            state["root"], state["local"]["private"], peer_ratchet
+        )
+        state["local"] = generate_eg()
+        state["root"], state["send_chain"] = self._advance_root(
+            state["root"], state["local"]["private"], peer_ratchet
+        )
+
     def send_message(self, name: str, plaintext: str) -> tuple[dict, tuple[bytes, bytes]]:
         """
         Generate the message to be sent to another user.
