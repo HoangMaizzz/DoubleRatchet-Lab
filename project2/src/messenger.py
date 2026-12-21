@@ -62,6 +62,13 @@ class MessengerClient:
             raise ValueError("Contact key changed; create a new session explicitly")
         self.certs[username] = {"username": username, "public": public_key}
 
+    @staticmethod
+    def _advance_chain(chain_key: bytes) -> tuple[bytes, bytes]:
+        """Return the message key and the next chain key, in that order."""
+        message_key = hmac_to_aes_key(chain_key, "IT4010E/message-key")
+        next_chain_key = hmac_to_hmac_key(chain_key, "IT4010E/chain-key")
+        return message_key, next_chain_key
+
     def send_message(self, name: str, plaintext: str) -> tuple[dict, tuple[bytes, bytes]]:
         """
         Generate the message to be sent to another user.
