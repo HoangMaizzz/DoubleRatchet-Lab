@@ -32,23 +32,20 @@ class MessengerClient:
         self.gov_public_key = gov_public_key
         self.conns = {}  # data for each active connection
         self.certs = {}  # certificates of other users
+        self._identity_keys: dict[str, bytes] | None = None
+        self._username: str | None = None
 
 
     def generate_certificate(self, username: str) -> dict:
-        """
-        Generate a certificate to be stored with the certificate authority.
-        The certificate must contain the field "username".
-
-        Inputs:
-            username: str
-
-        Returns:
-            certificate: dict
-        """
-        raise NotImplementedError("not implemented!")
-        certificate = {}
-        return certificate
-
+        """Create or return the public certificate for this client's identity."""
+        if not isinstance(username, str) or not username:
+            raise ValueError("Username must be a nonempty string")
+        if self._identity_keys is None:
+            self._identity_keys = generate_eg()
+            self._username = username
+        elif username != self._username:
+            raise ValueError("Client already has a different identity")
+        return {"username": username, "public": self._identity_keys["public"]}
 
     def receive_certificate(self, certificate: dict, signature: bytes) -> None:
         """
