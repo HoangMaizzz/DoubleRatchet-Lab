@@ -6,6 +6,8 @@
 # ______________
 # Please implement the functions below according to the assignment spec
 ###############################################################################
+import json
+
 from lib import (
     gen_random_salt,
     generate_eg,
@@ -16,7 +18,6 @@ from lib import (
     hkdf,
     encrypt_with_gcm,
     decrypt_with_gcm,
-    gov_encryption_data_str
 )
 
 class MessengerClient:
@@ -115,22 +116,32 @@ class MessengerClient:
             state["root"], state["local"]["private"], peer_ratchet
         )
 
+    @staticmethod
+    def _header_data(header: dict) -> str:
+        """Encode the packet header consistently for AES-GCM."""
+        encoded = {
+            name: value.hex() if isinstance(value, bytes) else value
+            for name, value in header.items()
+        }
+        return json.dumps(encoded, sort_keys=True, separators=(",", ":"))
+
     def send_message(self, name: str, plaintext: str) -> tuple[dict, tuple[bytes, bytes]]:
-        """
-        Generate the message to be sent to another user.
-
-        Inputs:
-            name: str
-            plaintext: str
-
-        Returns:
-            (header, ciphertext): tuple(dict, tuple(bytes, bytes))
-        """
-        raise NotImplementedError("not implemented!")
-        header = {}
-        ciphertext = ""
+        """Build an authenticated message for one verified contact."""
+        state = self.conns.get(name)
+        if state is None:
+            state = self._start_session(name, sending=True)
+        message_key, next_chain = self._advance_chain(state["send_chain"])
+        header = {
+            "dh": state["local"]["public"],
+            "n": state["ns"],
+            "pn": state["pn"],
+            "receiver_iv": gen_random_salt(),
+        }
+        ciphertext = encrypt_with_gcm(
+            message_key, plaintext, header["receiver_iv"], self._header_data(header)
+        )
+        self.conns[name] = dict(state, send_chain=next_chain, ns=state["ns"] + 1)
         return header, ciphertext
-
 
     def receive_message(self, name: str, message: tuple[dict, tuple[bytes, bytes]]) -> str:
         """
