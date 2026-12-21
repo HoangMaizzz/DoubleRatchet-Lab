@@ -1,0 +1,9 @@
+Time: 2026-12-22T02:24:21+07:00
+Command: python -B -c "import sys; sys.path.insert(0,'project2/src'); from lib import generate_ecdsa, sign_with_ecdsa; from messenger import MessengerClient; ca=generate_ecdsa(); a,b=(MessengerClient(ca['public'],b'') for _ in range(2)); ac,bc=a.generate_certificate('alice'),b.generate_certificate('bob'); a.receive_certificate(bc,sign_with_ecdsa(ca['private'],str(bc))); b.receive_certificate(ac,sign_with_ecdsa(ca['private'],str(ac))); sa,sb=a._start_session('bob',sending=True),b._start_session('alice',sending=False); b._receive_ratchet(sb,sa['local']['public']); assert sa['send_chain']==sb['recv_chain']; a._receive_ratchet(sa,sb['local']['public']); assert sa['recv_chain']==sb['send_chain']; print('Alice send == Bob receive:', True); print('Bob send == Alice receive:', True)"
+HEAD when command started: 0282d68
+Changed code or test files: M project2/src/messenger.py
+messenger.py SHA-256: cb7d7faf8107a2415c08cb260cb36c87563c4e39f79840d570e048f609e07423
+Exit code: 0
+
+Alice send == Bob receive: True
+Bob send == Alice receive: True

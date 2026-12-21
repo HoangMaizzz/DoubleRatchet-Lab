@@ -1,0 +1,36 @@
+Time: 2026-12-22T02:24:45+07:00
+Command: python -B tools/test_participants.py ParticipantCases.test_delivery_312 ParticipantCases.test_late_across_ratchet
+HEAD when command started: 07e02f6
+Changed code or test files: M tools/test_participants.py
+messenger.py SHA-256: b888dd95ac47b027a5d0fadb330b7f978e29d5256f4a1e0229e1e31d208146f2
+Exit code: 1
+
+test_delivery_312 (__main__.ParticipantCases.test_delivery_312) ... ERROR
+test_late_across_ratchet (__main__.ParticipantCases.test_late_across_ratchet) ... ERROR
+
+======================================================================
+ERROR: test_delivery_312 (__main__.ParticipantCases.test_delivery_312)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\2026.1\Intro Cyber Sec\DoubleRatchet\DoubleRatchet-Lab\tools\test_participants.py", line 126, in test_delivery_312
+    self.assertEqual(self.bob.receive_message("alice", packets[i - 1]), f"Tin {i}")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\2026.1\Intro Cyber Sec\DoubleRatchet\DoubleRatchet-Lab\project2\src\messenger.py", line 168, in receive_message
+    raise ValueError("Out-of-order message at ratchet boundary")
+ValueError: Out-of-order message at ratchet boundary
+
+======================================================================
+ERROR: test_late_across_ratchet (__main__.ParticipantCases.test_late_across_ratchet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\2026.1\Intro Cyber Sec\DoubleRatchet\DoubleRatchet-Lab\tools\test_participants.py", line 139, in test_late_across_ratchet
+    self.assertEqual(self.bob.receive_message("alice", third), "Tin 3")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "E:\2026.1\Intro Cyber Sec\DoubleRatchet\DoubleRatchet-Lab\project2\src\messenger.py", line 168, in receive_message
+    raise ValueError("Out-of-order message at ratchet boundary")
+ValueError: Out-of-order message at ratchet boundary
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.078s
+
+FAILED (errors=2)

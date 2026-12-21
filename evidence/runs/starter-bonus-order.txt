@@ -1,0 +1,34 @@
+Time: 2026-12-22T02:24:43+07:00
+Command: python -B tools/run_tests.py 17 18
+HEAD when command started: 07e02f6
+Changed code or test files: M tools/test_participants.py
+messenger.py SHA-256: b888dd95ac47b027a5d0fadb330b7f978e29d5256f4a1e0229e1e31d208146f2
+Exit code: 0
+
+Starter tests, 10-second timeout per test; participant-side suite.
+
+=== 17 test_17_handles_shuffled_messages_in_single_stream ===
+test_17_handles_shuffled_messages_in_single_stream (test_messenger.TestFramework.test_17_handles_shuffled_messages_in_single_stream)
+EXTRA CREDIT ... 
+----------------------------------------------------------------------
+
+17) EXTRA CREDIT -- Test passed: Bob can handle shuffled messages.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.039s
+
+OK
+
+=== 18 test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps ===
+test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps (test_messenger.TestFramework.test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps)
+EXTRA CREDIT ... 
+18) EXTRA CREDIT -- Test passed: Handles messages where shuffling occurs around DH ratchet steps.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.068s
+
+OK
+
+2/2 passed

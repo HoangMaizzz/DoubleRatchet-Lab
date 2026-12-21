@@ -1,0 +1,188 @@
+Time: 2026-12-22T02:25:19+07:00
+Command: "E:\2026.1\Intro Cyber Sec\DoubleRatchet\tmp\final33-venv\Scripts\python.exe" -B tools/run_tests.py
+HEAD when command started: 2a30da8
+Changed code or test files: (clean)
+messenger.py SHA-256: ecd6496bf88ff0e36b36afa951fd53c4668b7dc5bd3e270ad0c5b5452bfd8b7a
+Exit code: 0
+
+Starter tests, 10-second timeout per test; participant-side suite.
+
+=== 01 test_01_import_certificate ===
+test_01_import_certificate (test_messenger.TestFramework.test_01_import_certificate)
+Test: Alice successfully received Bob's certificate ... 
+1) Test passed: Alice successfully received Bob's certificate.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+OK
+
+=== 02 test_02_gen_encrypted_message ===
+test_02_gen_encrypted_message (test_messenger.TestFramework.test_02_gen_encrypted_message)
+Test: Alice successfully sent a message ... 
+2) Test passed: Alice successfully sent a message.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+OK
+
+=== 03 test_03_receive_encrypted_message ===
+test_03_receive_encrypted_message (test_messenger.TestFramework.test_03_receive_encrypted_message)
+Test: Bob successfully decrypted message ... 
+3) Test passed: Bob successfully decrypted message.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.044s
+
+OK
+
+=== 04 test_04_conversation ===
+test_04_conversation (test_messenger.TestFramework.test_04_conversation)
+Test: Alice and Bob can have a conversation ... 
+4) Test passed: Alice and Bob can have a conversation.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+OK
+
+=== 06 test_06_invalid_certificates_are_rejected ===
+test_06_invalid_certificates_are_rejected (test_messenger.TestFramework.test_06_invalid_certificates_are_rejected)
+Test: Invalid certificates are rejected ... 
+6) Test passed: Invalid certificates are rejected.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+OK
+
+=== 07 test_07_message_replay_attack_detected ===
+test_07_message_replay_attack_detected (test_messenger.TestFramework.test_07_message_replay_attack_detected)
+Test: Message replay attacks are detected ... 
+7) Test passed: Message replay attacks are detected.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+OK
+
+=== 08 test_08_alice_reject_messages_not_intended_recipient ===
+test_08_alice_reject_messages_not_intended_recipient (test_messenger.TestFramework.test_08_alice_reject_messages_not_intended_recipient)
+Test: Alice rejects messages where she is not the intended recipient ... 
+8) Test passed: Alice rejects messages where she is not the intended recipient.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.044s
+
+OK
+
+=== 09 test_09_alice_send_bob_stream_messages_with_no_response ===
+test_09_alice_send_bob_stream_messages_with_no_response (test_messenger.TestFramework.test_09_alice_send_bob_stream_messages_with_no_response)
+Test: Alice can send Bob several messages with no response ... 
+9) Test passed: Alice can send Bob several messages with no response.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+OK
+
+=== 10 test_10_alice_send_bob_stream_messages_with_infrequent_response ===
+test_10_alice_send_bob_stream_messages_with_infrequent_response (test_messenger.TestFramework.test_10_alice_send_bob_stream_messages_with_infrequent_response)
+Test: Alice can send Bob several messages with infrequent response ... 
+10) Test passed: Alice can send Bob several messages with infrequent response.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.073s
+
+OK
+
+=== 11 test_11_alice_receive_multiple_certificates ===
+test_11_alice_receive_multiple_certificates (test_messenger.TestFramework.test_11_alice_receive_multiple_certificates)
+Test: Alice can receive several certificates ... 
+11) Test passed: Alice can receive several certificates.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.020s
+
+OK
+
+=== 12 test_12_alice_send_messages_multiple_parties ===
+test_12_alice_send_messages_multiple_parties (test_messenger.TestFramework.test_12_alice_send_messages_multiple_parties)
+Test: Alice can send messages to several people ... 
+12) Test passed: Alice can send messages to several people.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.074s
+
+OK
+
+=== 13 test_13_alice_receive_messages_multiple_parties ===
+test_13_alice_receive_messages_multiple_parties (test_messenger.TestFramework.test_13_alice_receive_messages_multiple_parties)
+Test: Alice can receive messages from several people ... 
+13) Test passed: Alice can receive messages from several people.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.072s
+
+OK
+
+=== 14 test_14_alice_initiate_convo_as_first_sender_another_as_first_receiver ===
+test_14_alice_initiate_convo_as_first_sender_another_as_first_receiver (test_messenger.TestFramework.test_14_alice_initiate_convo_as_first_sender_another_as_first_receiver)
+Test: Alice can start a convo and can receive a convo ... 
+14) Test passed: Alice can start a convo and can receive a convo.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.072s
+
+OK
+
+=== 15 test_15_alice_can_have_multiple_simultaneous_convos ===
+test_15_alice_can_have_multiple_simultaneous_convos (test_messenger.TestFramework.test_15_alice_can_have_multiple_simultaneous_convos)
+Test: Alice can have several simultaneous conversations ... 
+15) Test passed: Alice can have several simultaneous conversations.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.134s
+
+OK
+
+=== 17 test_17_handles_shuffled_messages_in_single_stream ===
+test_17_handles_shuffled_messages_in_single_stream (test_messenger.TestFramework.test_17_handles_shuffled_messages_in_single_stream)
+EXTRA CREDIT ... 
+----------------------------------------------------------------------
+
+17) EXTRA CREDIT -- Test passed: Bob can handle shuffled messages.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+OK
+
+=== 18 test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps ===
+test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps (test_messenger.TestFramework.test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps)
+EXTRA CREDIT ... 
+18) EXTRA CREDIT -- Test passed: Handles messages where shuffling occurs around DH ratchet steps.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.061s
+
+OK
+
+16/16 passed

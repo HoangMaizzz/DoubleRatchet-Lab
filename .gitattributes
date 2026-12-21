@@ -1,0 +1,4 @@
+*.pdf binary
+evidence/A1.md whitespace=cr-at-eol,-blank-at-eol
+evidence/A2.md whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+evidence/runs/*.txt -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
