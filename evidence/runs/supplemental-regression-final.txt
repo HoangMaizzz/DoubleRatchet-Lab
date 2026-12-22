@@ -1,0 +1,35 @@
+Experiment: supplemental-regression-final
+Started: 2026-12-22T09:54:07.818+07:00
+Finished: 2026-12-22T09:54:08.979+07:00
+Command: .venv\Scripts\python.exe -B tools\test_participants.py
+Working directory: C:\Users\Minh\Desktop\hust\cyber_sec\DoubleRatchet-Lab
+Python: 3.14.5
+HEAD at start: 15584d7f71bc6ba4f144d4115fd1454eb95c72e2
+messenger.py SHA-256: a8a42e86c9f8eb0a551e528cbe2b4d9184c2dd13af425a9da77fe679c9fa2c1e
+Exit code: 0
+test_authentication_before_state_update (__main__.ParticipantCases.test_authentication_before_state_update) ... ok
+test_bad_packet_at_ratchet_boundary (__main__.ParticipantCases.test_bad_packet_at_ratchet_boundary) ... Invalid packet -> unchanged; valid retry -> read; replay -> rejected.
+Bad tag at a genuine DH change: old state retained; authentic retry read.
+ok
+test_cache_capacity (__main__.ParticipantCases.test_cache_capacity) ... Cache stays at 32 entries; oldest skipped keys are evicted.
+ok
+test_delivery_312 (__main__.ParticipantCases.test_delivery_312) ... Received 3
+Received 1
+Received 2
+ok
+test_equal_plaintext_advances_message_key (__main__.ParticipantCases.test_equal_plaintext_advances_message_key) ... Same plaintext; independently observed distinct message keys and IVs.
+ok
+test_government_envelope_decrypts_message_key (__main__.ParticipantCases.test_government_envelope_decrypts_message_key) ... ok
+test_late_across_ratchet (__main__.ParticipantCases.test_late_across_ratchet) ... Old chain -> 1; new chain -> 3; old chain -> late packet 2.
+ok
+test_late_key_survives_bad_tag (__main__.ParticipantCases.test_late_key_survives_bad_tag) ... ok
+test_locker_timeline (__main__.ParticipantCases.test_locker_timeline) ... ok
+test_same_ready_separate_contact_contexts (__main__.ParticipantCases.test_same_ready_separate_contact_contexts) ... sender, n, pn = [('A', 0, 0), ('A', 1, 0), ('B', 0, 0), ('A', 0, 2), ('B', 0, 1)]
+Both READY packets read in their own contact context.
+ok
+test_skip_budget_and_retry (__main__.ParticipantCases.test_skip_budget_and_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.822s
+
+OK

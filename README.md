@@ -1,4 +1,4 @@
-# Double Ratchet Chat · IT4010E
+﻿# Double Ratchet Chat · IT4010E
 
 Repo của nhóm trên GitHub là [HoangMaizzz/DoubleRatchet-Lab](https://github.com/HoangMaizzz/DoubleRatchet-Lab). Các commit được tạo lúc triển khai và chạy thử, với cùng danh tính GitHub của chủ repo ở Author và Committer.
 
@@ -12,10 +12,13 @@ Repo của nhóm trên GitHub là [HoangMaizzz/DoubleRatchet-Lab](https://github
 | v5 | 14 ca được chọn cho phiên bản nhận đúng thứ tự |
 | v6 | Nhận tin đến muộn và cache có giới hạn |
 | v7 | Kết quả venv riêng, Answers.pdf và Members.txt |
+| v8 | Government Access trong phạm vi lab; toàn bộ official tests 01–18 đạt |
+| v9 | 11 supplemental regressions đạt |
+| v10 | Bổ sung A1–A3, traceability và phụ lục PDF sau khi hoàn thiện |
 
-[slides.pdf](slides.pdf) chứa A1, A2, A3 để nhóm ghép phần thuyết trình. [A1](evidence/A1.md) là 33 câu hỏi trong tài liệu đã gửi và câu đáp được soạn trong lần làm có AI hỗ trợ này, kèm các kết quả thật. Các thao tác code và kiểm thử được thực hiện với AI. [A2](evidence/A2.md) giữ nguyên log thực nghiệm. [A3](evidence/A3.txt) lấy lịch sử Git thực tới v7.
+[slides.pdf](slides.pdf) giữ cấu trúc phụ lục A1–A3 và có phần cập nhật v8–v10 ở cuối. [A1](evidence/A1.md) giữ nội dung trao đổi cũ và ghi riêng các bổ sung đã đối chiếu log. [A2](evidence/A2.md) giữ kết quả cũ cùng log mới có thời gian, lệnh, môi trường, HEAD và SHA-256. [A3](evidence/A3.txt) trích Git history thực; [traceability](evidence/traceability.md) nối prompt, experiment, commit và tag.
 
-Bản chat hai đầu cuối đạt 16/16 ca được gọi từ starter và 10/10 ca bổ sung trong venv. Government Access là một mục bắt buộc của đề và vẫn còn thiếu trong code. Hai test 05 và 16 chưa chạy. Hai lượt cuối A1 ghi lại điểm dừng này.
+**Trạng thái hiện tại:** gửi/nhận Double Ratchet, xác thực header/ciphertext, cache 32 khóa bỏ qua và Government Access theo primitive cùng fixture của lab đã triển khai. Official tests đạt **16/16 required** và **2/2 bonus**. Supplemental tests đạt **11/11**. Log chi tiết: [official final](evidence/runs/official-regression-final.txt), [supplemental final](evidence/runs/supplemental-regression-final.txt). Government Access chỉ tạo envelope cho khóa tin và không thêm chức năng thu thập hoặc truy cập ngoài bài lab.
 
 ## File bài làm
 
@@ -27,7 +30,15 @@ Bản chat hai đầu cuối đạt 16/16 ca được gọi từ starter và 10/
 
 ```powershell
 python -m pip install -r project2/requirements.txt
-python -B tools/run_tests.py
-python -B tools/test_participants.py
-python -B project2/src/question_6_code.py
+python -B tools/run_tests.py                 # official 01–18
+python -B tools/test_participants.py         # supplemental regressions
+python -B project2/src/question_6_code.py    # supplied signature benchmark
 ```
+
+Runner official áp timeout 10 giây mỗi ca và bao gồm cả test 05, 16. Môi trường xác minh v8/v9 trong log là Python 3.14.5, PyCryptodome 3.20.0 và timeout_decorator 0.5.0.
+
+## Giới hạn
+
+- Government Access là mô phỏng bài tập: bên giữ khóa chính phủ giải mã được message key của mỗi packet. Đây không phải thiết kế nhắn tin an toàn ngoài đời.
+- A1 lịch sử được giữ nguyên. Hai phần không có bằng chứng gốc được đánh dấu rõ: Python version ở lần starter đầu và bản dump packet đầu tiên. Log lưu chỉ ghi test output, không in header/ciphertext của packet.
+- `project2/src/lib.py`, official tests, benchmark và starter code được giữ nguyên so với tag v0.
