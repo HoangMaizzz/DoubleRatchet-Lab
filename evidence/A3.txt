@@ -1,11 +1,16 @@
-﻿# A3 · Git history snapshot through v9
+A3 ? Git history through v10
 
-Extracted from the repository on 2026-12-22 after v9. Fields per commit: full SHA, author, author date, committer, committer date, refs, subject. Dates use the repository timezone (+07:00).
+Repository: HoangMaizzz/DoubleRatchet-Lab
+Branch and source-code milestone: main / v10
+History extracted directly from Git. Author and committer fields and dates are kept separately. ISO timestamps use +07:00 (Asia/Ho_Chi_Minh).
 
-```text
-15584d7f71bc6ba4f144d4115fd1454eb95c72e2	mihikari29 <ngminh209206@gmail.com>	2026-12-22T09:46:52+07:00	mihikari29 <ngminh209206@gmail.com>	2026-12-22T09:46:52+07:00	HEAD -> main, tag: v9	test: cover government envelopes and packet regressions
+Commit history
+Fields: full commit SHA | author | author date | committer | committer date | refs | subject
+
+fcd20100ad294bd3bebd97f7c0e7d3fdffd69992	mihikari29 <ngminh209206@gmail.com>	2026-12-22T09:56:57+07:00	mihikari29 <ngminh209206@gmail.com>	2026-12-22T09:56:57+07:00	HEAD -> main, tag: v10, origin/main, origin/HEAD	docs: synchronize lab evidence and appendix after v9
+15584d7f71bc6ba4f144d4115fd1454eb95c72e2	mihikari29 <ngminh209206@gmail.com>	2026-12-22T09:46:52+07:00	mihikari29 <ngminh209206@gmail.com>	2026-12-22T09:46:52+07:00	tag: v9	test: cover government envelopes and packet regressions
 64b3b93da378be4e84160230c76e55fa0e536a35	mihikari29 <ngminh209206@gmail.com>	2026-12-22T09:46:40+07:00	mihikari29 <ngminh209206@gmail.com>	2026-12-22T09:46:40+07:00	tag: v8	feat: complete authenticated ratchet packets and lab access
-00b684666f82cc073accd8bdb76d52189bb4cdc3	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:28:39+07:00	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:28:39+07:00	origin/main, origin/HEAD	docs: attach the 33-turn dialogue, experiment outputs, and Git evidence
+00b684666f82cc073accd8bdb76d52189bb4cdc3	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:28:39+07:00	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:28:39+07:00		docs: attach the 33-turn dialogue, experiment outputs, and Git evidence
 f58a9fe9dfe07760e995fda60f722f721e899130	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:27:04+07:00	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:27:04+07:00	tag: v7	docs: package six answers and the isolated verification records
 2a30da83abbf1af2ccc0ea5002411cea6da3cb6c	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:25:00+07:00	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:25:00+07:00	tag: v6	feat: authenticate late messages with a bounded cache of skipped keys
 7bde4c11fa26b87514a97b7e92ab98ef9bcfe32f	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:46+07:00	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:46+07:00		test: reproduce genuine late delivery on the in-order version
@@ -20,21 +25,31 @@ b98709b38c728bd1eaa16ad2ea43c8b754888b13	HoangMaizzz <181919462+HoangMaizzz@user
 198e52d377c81722f9b48f9ff185c4076bd85fa7	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:15+07:00	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:15+07:00		feat: generate a public certificate and retain the private identity
 856e4107742864434e0943de4d664081093b0d8e	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:11+07:00	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:11+07:00		test: set up a Windows runner for the participant-side tests
 53e400ecb48cf3c2f76d96f080238e66a670bb06	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:10+07:00	HoangMaizzz <181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:10+07:00	tag: v0	chore: import the untouched lab starter
-```
 
-## Annotated tags
+Annotated tags
+Fields: tag | annotated tag object SHA | target commit SHA | tagger | tag date | message
 
-```text
-v0	c304797704cbcf5f44d8e9d13e103f64cae0f016	HoangMaizzz	2026-12-22T02:24:11+07:00	Original version extracted from the provided ZIP
-v1	040bf3df0ca6441cc8733025ab17e1ddef8da7b2	HoangMaizzz	2026-12-22T02:24:18+07:00	Three starter certificate tests pass
-v2	c35b698a50a9c6d121538e44780e49c689e32901	HoangMaizzz	2026-12-22T02:24:22+07:00	Session agreement observed in both directions
-v3	28b0a830bd3788f14df688521758760cad28f8aa	HoangMaizzz	2026-12-22T02:24:28+07:00	Both directions and the five-message trace match the prediction
-v4	a467d6d8054b1d63286385b7b11de67621c2d867	HoangMaizzz	2026-12-22T02:24:32+07:00	Four local observations verify specific implementation invariants
-v5	72def14aa94629788f14ebfd86a8fa847be62de3	HoangMaizzz	2026-12-22T02:24:42+07:00	14 selected in-order starter cases passed
-v6	2f451238b9a585dacfa2b61d54258ac86eecb117	HoangMaizzz	2026-12-22T02:25:00+07:00	16 selected starter tests and 10 supplemental tests pass
-v7	d10eda75abcb1436945bc076267c72dd5a6dfa24	HoangMaizzz	2026-12-22T02:27:05+07:00	Final isolated regression and lab deliverables
-v8	9dc2d8129f162154dc6def875d9f8fde6f884bc6	mihikari29	2026-12-22T09:46:40+07:00	Send, receive, and lab-scope Government Access pass the official suite
-v9	ad12abd23a09dfb72cb36284df273ab4e972ea11	mihikari29	2026-12-22T09:46:52+07:00	Official and supplemental regressions pass
-```
+v0	c304797704cbcf5f44d8e9d13e103f64cae0f016	53e400ecb48cf3c2f76d96f080238e66a670bb06	HoangMaizzz	<181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:11+07:00	Original version extracted from the provided ZIP
+v1	040bf3df0ca6441cc8733025ab17e1ddef8da7b2	6f5b10a1f206ef9bc1220dda51c97b23407ad0bd	HoangMaizzz	<181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:18+07:00	Three starter certificate tests pass
+v2	c35b698a50a9c6d121538e44780e49c689e32901	49580445d177f34c428cb6a4de7a8fea4c48c24f	HoangMaizzz	<181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:22+07:00	Session agreement observed in both directions
+v3	28b0a830bd3788f14df688521758760cad28f8aa	5c875f4c172be0797fdedd8064734244d699f410	HoangMaizzz	<181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:28+07:00	Both directions and the five-message trace match the prediction
+v4	a467d6d8054b1d63286385b7b11de67621c2d867	f5e81f7602cb55c035d094b0af14aa5167ba91e7	HoangMaizzz	<181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:32+07:00	Four local observations verify specific implementation invariants
+v5	72def14aa94629788f14ebfd86a8fa847be62de3	07e02f6292f0f0ee046afa6b5710efd668d289c9	HoangMaizzz	<181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:24:42+07:00	14 selected in-order starter cases passed
+v6	2f451238b9a585dacfa2b61d54258ac86eecb117	2a30da83abbf1af2ccc0ea5002411cea6da3cb6c	HoangMaizzz	<181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:25:00+07:00	16 selected starter tests and 10 supplemental tests pass
+v7	d10eda75abcb1436945bc076267c72dd5a6dfa24	f58a9fe9dfe07760e995fda60f722f721e899130	HoangMaizzz	<181919462+HoangMaizzz@users.noreply.github.com>	2026-12-22T02:27:05+07:00	Final isolated regression and lab deliverables
+v8	9dc2d8129f162154dc6def875d9f8fde6f884bc6	64b3b93da378be4e84160230c76e55fa0e536a35	mihikari29	<ngminh209206@gmail.com>	2026-12-22T09:46:40+07:00	Send, receive, and lab-scope Government Access pass the official suite
+v9	ad12abd23a09dfb72cb36284df273ab4e972ea11	15584d7f71bc6ba4f144d4115fd1454eb95c72e2	mihikari29	<ngminh209206@gmail.com>	2026-12-22T09:46:52+07:00	Official and supplemental regressions pass
+v10	3ccdc9f086f5fbf87198ad8f4091f4b30828ff28	fcd20100ad294bd3bebd97f7c0e7d3fdffd69992	mihikari29	<ngminh209206@gmail.com>	2026-12-22T09:56:57+07:00	Documentation, traceability, and PDF appendix synchronized
 
-The original v0–v7 commits, tags, metadata and run logs were preserved. This snapshot predates the documentation closeout commit and does not predict its hash.
+Verified version milestones
+v8 ? 64b3b93da378be4e84160230c76e55fa0e536a35 ? author/committer 2026-12-22T09:46:40+07:00 ? Government Access and official 18/18 ? tag v8
+v9 ? 15584d7f71bc6ba4f144d4115fd1454eb95c72e2 ? author/committer 2026-12-22T09:46:52+07:00 ? supplemental regression 11/11 ? tag v9
+v10 ? fcd20100ad294bd3bebd97f7c0e7d3fdffd69992 ? author/committer 2026-12-22T09:56:57+07:00 ? A1?A3, traceability and v10 evidence closeout ? tag v10
+
+Prompt and experiment associations
+T10 prompt timestamp: 2026-12-22T09:42:15.644+07:00, verified from the Codex session record. The actual task text and 11 Codex responses are in A1.
+T10 experiments: official-regression-v8 (09:46:25.043+07:00, 18/18 PASS, v8 commit); supplemental-regression-v9 (09:46:51.005+07:00, 11/11 PASS, v9 commit); official-regression-final (09:54:01.377+07:00, 18/18 PASS, v9 commit); supplemental-regression-final (09:54:07.818+07:00, 11/11 PASS, v9 commit).
+T11 prompt timestamp: 2026-12-22T10:00:22.999+07:00, verified from the same session record. Git synchronization ran from 10:00:28.255+07:00 through 10:01:41.444+07:00. It pushed v8?v10 and created no new commit; v10 remained HEAD.
+T12 prompt timestamp: 2026-12-22T11:10:13.037+07:00. PDF rebuild and review are local, recorded in evidence/runs/presentation-rebuild-t12.txt. No source-code commit, tag move or push was made.
+
+See evidence/traceability.md for the complete prompt?experiment?commit matrix. The original v7 stop remains historical; v8 completes the mandatory lab access tests, v9 adds supplemental coverage, and v10 closes the source-code evidence/documentation milestone.

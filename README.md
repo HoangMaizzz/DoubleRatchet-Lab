@@ -1,6 +1,6 @@
 ﻿# Double Ratchet Chat · IT4010E
 
-Repo của nhóm trên GitHub là [HoangMaizzz/DoubleRatchet-Lab](https://github.com/HoangMaizzz/DoubleRatchet-Lab). Các commit được tạo lúc triển khai và chạy thử, với cùng danh tính GitHub của chủ repo ở Author và Committer.
+Repo của nhóm trên GitHub là [HoangMaizzz/DoubleRatchet-Lab](https://github.com/HoangMaizzz/DoubleRatchet-Lab). Git log giữ riêng author và committer thực tế của từng commit; phần phân chia công việc theo cá nhân không được lưu trong evidence.
 
 | Tag | Điểm đã kiểm tra |
 |---|---|
@@ -16,10 +16,17 @@ Repo của nhóm trên GitHub là [HoangMaizzz/DoubleRatchet-Lab](https://github
 | v9 | 11 supplemental regressions đạt |
 | v10 | Bổ sung A1–A3, traceability và phụ lục PDF sau khi hoàn thiện |
 
-[slides.pdf](slides.pdf) giữ cấu trúc phụ lục A1–A3 và có phần cập nhật v8–v10 ở cuối. [A1](evidence/A1.md) giữ nội dung trao đổi cũ và ghi riêng các bổ sung đã đối chiếu log. [A2](evidence/A2.md) giữ kết quả cũ cùng log mới có thời gian, lệnh, môi trường, HEAD và SHA-256. [A3](evidence/A3.txt) trích Git history thực; [traceability](evidence/traceability.md) nối prompt, experiment, commit và tag.
+[slides.pdf](slides.pdf) chứa các phụ lục A1–A3 đã sắp xếp lại. [Double-Ratchet-Chat-Presentation-Final.pdf](Double-Ratchet-Chat-Presentation-Final.pdf) là bản trình bày hoàn chỉnh có 15 trang nội dung chính và các appendix đã đồng bộ. [A1](evidence/A1.md) giữ nội dung trao đổi cũ và ghi riêng các bổ sung đã đối chiếu log. [A2](evidence/A2.md) giữ kết quả cũ cùng log mới có thời gian, lệnh, môi trường, HEAD và SHA-256. [A3](evidence/A3.txt) trích Git history thực; [traceability](evidence/traceability.md) nối prompt, experiment, commit và tag.
 
 **Trạng thái hiện tại:** gửi/nhận Double Ratchet, xác thực header/ciphertext, cache 32 khóa bỏ qua và Government Access theo primitive cùng fixture của lab đã triển khai. Official tests đạt **16/16 required** và **2/2 bonus**. Supplemental tests đạt **11/11**. Log chi tiết: [official final](evidence/runs/official-regression-final.txt), [supplemental final](evidence/runs/supplemental-regression-final.txt). Government Access chỉ tạo envelope cho khóa tin và không thêm chức năng thu thập hoặc truy cập ngoài bài lab.
 
+
+## Thành viên và ghi nhận đóng góp
+
+- Mai Vũ Hoàng — 202416695
+- Nguyễn Gia Minh — 202400111
+
+Đây là sản phẩm nhóm. Evidence hiện có ghi lại các thay đổi code, test và tài liệu theo commit, nhưng không phân chia ownership từng workstream giữa hai thành viên; README không gán phần việc cá nhân khi không có nguồn xác minh.
 ## File bài làm
 
 - [messenger.py](project2/src/messenger.py)
@@ -42,3 +49,4 @@ Runner official áp timeout 10 giây mỗi ca và bao gồm cả test 05, 16. M�
 - Government Access là mô phỏng bài tập: bên giữ khóa chính phủ giải mã được message key của mỗi packet. Đây không phải thiết kế nhắn tin an toàn ngoài đời.
 - A1 lịch sử được giữ nguyên. Hai phần không có bằng chứng gốc được đánh dấu rõ: Python version ở lần starter đầu và bản dump packet đầu tiên. Log lưu chỉ ghi test output, không in header/ciphertext của packet.
 - `project2/src/lib.py`, official tests, benchmark và starter code được giữ nguyên so với tag v0.
+

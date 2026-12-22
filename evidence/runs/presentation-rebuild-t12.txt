@@ -1,0 +1,19 @@
+Experiment: presentation-rebuild-t12
+Started: 2026-12-22T11:29:43.128+07:00
+Finished: 2026-12-22T11:37:18.512+07:00
+Input: Double-Ratchet-Chat-Presentation-v10-Duyet.pdf
+Input pages: 145
+Input SHA-256: fea99b3af5a7b59272c0c01817753a6b0a0214db79291f381b4542daec9459ab
+Output: Double-Ratchet-Chat-Presentation-Final.pdf
+Output pages: 159
+Output SHA-256: 8dde6b4f6f04d74a5aa705b88320b87e3a635a1ebb9fdd5ed0afedfd9fb1186a
+Repository appendix output: slides.pdf
+Appendix pages: 144
+Appendix SHA-256: 5c8dc8987cdd62cb232e4c4624f182ba001b47d3bcf3db0f8aeb97c15852d9b9
+Source version: v10 (fcd20100ad294bd3bebd97f7c0e7d3fdffd69992)
+Source code changed: no
+Main presentation pages 1-15 text-identical: yes
+Final PDF page geometry: all 159 pages normalized to 960 x 540 (16:9)
+Appendix order: preserved v7 A1 history, verbatim T10/T11 prompt-response records, A2 historical pages plus moved raw run records, A3 Git/tag history and traceability
+Detached summary pages 126-128 removed; old A3 update page 145 replaced by integrated A3
+No tests rerun; previously saved official and supplemental results remain 18/18 and 11/11 PASS.
