@@ -7,8 +7,9 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_IDS = ("01", "02", "03", "04", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15")
-ROUTE_IDS = ("17", "18")
+REQUIRED_IDS = tuple(f"{number:02}" for number in range(1, 17))
+BONUS_IDS = ("17", "18")
+ALL_IDS = REQUIRED_IDS + BONUS_IDS
 
 
 def load_suite():
@@ -31,12 +32,12 @@ def main(args):
         result = unittest.TextTestRunner(verbosity=2).run(suite(name))
         return int(not result.wasSuccessful())
 
-    selected = args or BASE_IDS + ROUTE_IDS
+    selected = args or ALL_IDS
     for number in selected:
-        if number not in BASE_IDS + ROUTE_IDS:
-            raise SystemExit(f"Test ID outside the participant-side suite: {number}")
+        if number not in ALL_IDS:
+            raise SystemExit(f"Unknown official test ID: {number}")
 
-    print("Starter tests, 10-second timeout per test; participant-side suite.", flush=True)
+    print("Official lab tests, 10-second timeout per test (01-16 required; 17-18 bonus).", flush=True)
     failures = 0
     for number in selected:
         print(f"\n=== {number} {names[number]} ===", flush=True)

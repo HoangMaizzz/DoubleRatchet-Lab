@@ -6,8 +6,6 @@
 # ______________
 # Please implement the functions below according to the assignment spec
 ###############################################################################
-import json
-
 from lib import (
     gen_random_salt,
     generate_eg,
@@ -18,6 +16,7 @@ from lib import (
     hkdf,
     encrypt_with_gcm,
     decrypt_with_gcm,
+    gov_encryption_data_str,
 )
 
 class MessengerClient:
@@ -121,12 +120,13 @@ class MessengerClient:
 
     @staticmethod
     def _header_data(header: dict) -> str:
-        """Encode the packet header consistently for AES-GCM."""
-        encoded = {
-            name: value.hex() if isinstance(value, bytes) else value
-            for name, value in header.items()
-        }
-        return json.dumps(encoded, sort_keys=True, separators=(",", ":"))
+        """Return the lab's authenticated header representation.
+
+        The official government-decryption helper authenticates ``str(header)``.
+        Keeping the insertion order from packet construction makes both sides
+        authenticate the same bytes.
+        """
+        return str(header)
 
     def send_message(self, name: str, plaintext: str) -> tuple[dict, tuple[bytes, bytes]]:
         """Build an authenticated message for one verified contact."""
@@ -140,6 +140,15 @@ class MessengerClient:
             "pn": state["pn"],
             "receiver_iv": gen_random_salt(),
         }
+        gov_ephemeral = generate_eg()
+        gov_shared = compute_dh(gov_ephemeral["private"], self.gov_public_key)
+        gov_key = hmac_to_aes_key(gov_shared, gov_encryption_data_str)
+        gov_iv = gen_random_salt()
+        header.update({
+            "v_gov": gov_ephemeral["public"],
+            "c_gov": encrypt_with_gcm(gov_key, message_key, gov_iv),
+            "iv_gov": gov_iv,
+        })
         ciphertext = encrypt_with_gcm(
             message_key, plaintext, header["receiver_iv"], self._header_data(header)
         )
@@ -149,12 +158,20 @@ class MessengerClient:
     @staticmethod
     def _validate_header(header: dict) -> None:
         """Reject malformed headers before using them to derive keys."""
-        if type(header) is not dict or set(header) != {"dh", "n", "pn", "receiver_iv"}:
+        required = {"dh", "n", "pn", "receiver_iv", "v_gov", "c_gov", "iv_gov"}
+        if type(header) is not dict or set(header) != required:
             raise ValueError("Invalid message header")
         if not isinstance(header["dh"], bytes) or not (1 <= len(header["dh"]) <= 256):
             raise ValueError("Invalid ratchet public key")
         if not isinstance(header["receiver_iv"], bytes) or len(header["receiver_iv"]) != 16:
             raise ValueError("Invalid message IV")
+        if not isinstance(header["v_gov"], bytes) or not (1 <= len(header["v_gov"]) <= 256):
+            raise ValueError("Invalid government ephemeral key")
+        if not isinstance(header["iv_gov"], bytes) or len(header["iv_gov"]) != 16:
+            raise ValueError("Invalid government IV")
+        if (type(header["c_gov"]) is not tuple or len(header["c_gov"]) != 2
+                or not all(isinstance(part, bytes) for part in header["c_gov"])):
+            raise ValueError("Invalid government key envelope")
         for field in ("n", "pn"):
             value = header[field]
             if type(value) is not int or not (0 <= value < 2**64):
