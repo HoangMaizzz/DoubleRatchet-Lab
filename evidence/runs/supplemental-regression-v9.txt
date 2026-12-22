@@ -1,0 +1,36 @@
+﻿Experiment: supplemental-regression-v9
+Started: 2026-12-22T09:46:51.005+07:00
+Finished: 2026-12-22T09:46:52.426+07:00
+Command: .venv\Scripts\python.exe -B tools\test_participants.py
+Working directory: C:\Users\Minh\Desktop\hust\cyber_sec\DoubleRatchet-Lab
+Python: 3.14.5
+HEAD at start: 64b3b93da378be4e84160230c76e55fa0e536a35
+messenger.py SHA-256: a8a42e86c9f8eb0a551e528cbe2b4d9184c2dd13af425a9da77fe679c9fa2c1e
+Exit code: 0
+
+test_authentication_before_state_update (__main__.ParticipantCases.test_authentication_before_state_update) ... ok
+Invalid packet -> unchanged; valid retry -> read; replay -> rejected.
+Bad tag at a genuine DH change: old state retained; authentic retry read.
+test_bad_packet_at_ratchet_boundary (__main__.ParticipantCases.test_bad_packet_at_ratchet_boundary) ... ok
+Cache stays at 32 entries; oldest skipped keys are evicted.
+test_cache_capacity (__main__.ParticipantCases.test_cache_capacity) ... ok
+Received 3
+Received 1
+Received 2
+test_delivery_312 (__main__.ParticipantCases.test_delivery_312) ... ok
+Same plaintext; independently observed distinct message keys and IVs.
+test_equal_plaintext_advances_message_key (__main__.ParticipantCases.test_equal_plaintext_advances_message_key) ... ok
+test_government_envelope_decrypts_message_key (__main__.ParticipantCases.test_government_envelope_decrypts_message_key) ... ok
+Old chain -> 1; new chain -> 3; old chain -> late packet 2.
+test_late_across_ratchet (__main__.ParticipantCases.test_late_across_ratchet) ... ok
+test_late_key_survives_bad_tag (__main__.ParticipantCases.test_late_key_survives_bad_tag) ... ok
+test_locker_timeline (__main__.ParticipantCases.test_locker_timeline) ... ok
+sender, n, pn = [('A', 0, 0), ('A', 1, 0), ('B', 0, 0), ('A', 0, 2), ('B', 0, 1)]
+Both READY packets read in their own contact context.
+test_same_ready_separate_contact_contexts (__main__.ParticipantCases.test_same_ready_separate_contact_contexts) ... ok
+test_skip_budget_and_retry (__main__.ParticipantCases.test_skip_budget_and_retry) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 11 tests in 0.850s
+System.Management.Automation.RemoteException
+OK

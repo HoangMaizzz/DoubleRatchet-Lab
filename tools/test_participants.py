@@ -4,15 +4,25 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "project2" / "src"))
-from lib import generate_ecdsa, sign_with_ecdsa
+from lib import (
+    compute_dh,
+    decrypt_with_gcm,
+    generate_ecdsa,
+    generate_eg,
+    gov_encryption_data_str,
+    hmac_to_aes_key,
+    sign_with_ecdsa,
+)
 from messenger import MessengerClient
 
 
 class ParticipantCases(unittest.TestCase):
     def setUp(self):
         ca = generate_ecdsa()
-        self.alice = MessengerClient(ca["public"], b"")
-        self.bob = MessengerClient(ca["public"], b"")
+        government = generate_eg()
+        self.government_private = government["private"]
+        self.alice = MessengerClient(ca["public"], government["public"])
+        self.bob = MessengerClient(ca["public"], government["public"])
         alice_cert = self.alice.generate_certificate("alice")
         bob_cert = self.bob.generate_certificate("bob")
         for client, cert in ((self.alice, bob_cert), (self.bob, alice_cert)):
@@ -68,8 +78,9 @@ class ParticipantCases(unittest.TestCase):
         original_encrypt = messenger.encrypt_with_gcm
         used = []
 
-        def observe(key, plaintext, iv, authenticated_data):
-            used.append(key)
+        def observe(key, plaintext, iv, authenticated_data=""):
+            if isinstance(plaintext, str):
+                used.append(key)
             return original_encrypt(key, plaintext, iv, authenticated_data)
 
         with patch.object(messenger, "encrypt_with_gcm", side_effect=observe):
@@ -101,7 +112,10 @@ class ParticipantCases(unittest.TestCase):
     def test_same_ready_separate_contact_contexts(self):
         # Fresh local fixtures, with the same trusted CA for all three clients.
         ca = generate_ecdsa()
-        alice, bob, claire = (MessengerClient(ca["public"], b"") for _ in range(3))
+        government = generate_eg()
+        alice, bob, claire = (
+            MessengerClient(ca["public"], government["public"]) for _ in range(3)
+        )
         clients = {"alice": alice, "bob": bob, "claire": claire}
         certs = {name: client.generate_certificate(name) for name, client in clients.items()}
         for me, client in clients.items():
@@ -118,6 +132,21 @@ class ParticipantCases(unittest.TestCase):
         self.assertEqual(alice.receive_message("bob", packet_from_bob), "READY")
         self.assertIsNot(alice.conns["bob"], alice.conns["claire"])
         print("Both READY packets read in their own contact context.", flush=True)
+
+    def test_government_envelope_decrypts_message_key(self):
+        packet = self.alice.send_message("bob", "Lab-scope check")
+        header, ciphertext = packet
+        gov_dh = compute_dh(self.government_private, header["v_gov"])
+        gov_key = hmac_to_aes_key(gov_dh, gov_encryption_data_str)
+        message_key = decrypt_with_gcm(
+            gov_key, header["c_gov"], header["iv_gov"], decode_bytes=False
+        )
+        self.assertEqual(
+            decrypt_with_gcm(
+                message_key, ciphertext, header["receiver_iv"], str(header)
+            ),
+            "Lab-scope check",
+        )
 
 
     def test_delivery_312(self):
