@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "npm --prefix demo-monitor/frontend ci && npm --prefix demo-monitor/frontend run build",
+  "functions": {
+    "app.py": {
+      "includeFiles": "{project2/src/messenger.py,project2/src/lib.py,demo-monitor/backend/*.py,demo-monitor/frontend/dist/**}",
+      "excludeFiles": "{**/{node_modules,.venv,tests,e2e,test-results,playwright-report,__pycache__,evidence,tools,docs,.github}/**,demo-monitor/frontend/src/**,**/*.pdf,**/.env*,Members.txt,README.md,DEMO_MONITOR_DESIGN.md,project2/src/question_6_code.py}"
+    }
+  }
+}

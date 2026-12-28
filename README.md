@@ -50,3 +50,16 @@ Runner official áp timeout 10 giây mỗi ca và bao gồm cả test 05, 16. M�
 - A1 lịch sử được giữ nguyên. Hai phần không có bằng chứng gốc được đánh dấu rõ: Python version ở lần starter đầu và bản dump packet đầu tiên. Log lưu chỉ ghi test output, không in header/ciphertext của packet.
 - `project2/src/lib.py`, official tests, benchmark và starter code được giữ nguyên so với tag v0.
 
+## Double Ratchet Observatory
+
+Ứng dụng minh họa trực quan sử dụng chính `MessengerClient` của bài lab để quan sát quá trình xác thực, gửi và nhận tin nhắn, Double Ratchet và các thay đổi trạng thái.
+
+- Quan sát gói tin, ciphertext, authentication tag, bộ đếm, dấu vân tay khóa và timeline sự kiện.
+- Điều khiển chuyển phát gói tin, thử nghiệm tamper, replay, retry và 14 kịch bản có hướng dẫn cùng chế độ Free Play.
+- Chạy FastAPI và React/Vite trên máy cá nhân, với Redis REST mã hóa phiên dành cho bản Preview.
+
+Từ gốc repo trên Windows, chạy `.\demo-monitor\setup.ps1`, sau đó `.\demo-monitor\run.ps1`. Trong terminal thứ hai, chạy `npm --prefix demo-monitor/frontend ci` và `npm --prefix demo-monitor/frontend run dev`. Mở [http://127.0.0.1:5173](http://127.0.0.1:5173). Xem [hướng dẫn Observatory](demo-monitor/README.md), [thiết kế](DEMO_MONITOR_DESIGN.md) và [hướng dẫn triển khai Preview](demo-monitor/docs/deployment.md).
+
+Đây là công cụ giảng dạy dùng dữ liệu giả lập. Government Access là cơ chế escrow riêng của bài lab. Ứng dụng chỉ dùng cho mục đích học tập, không dùng để gửi tin nhắn thật.
+
+QA01 đã xác minh bản chạy cục bộ và CI của GitHub đã đạt toàn bộ kiểm tra trên Python 3.12, Python 3.14, frontend và Chromium. Theo dõi [pull request và kết quả CI](https://github.com/HoangMaizzz/DoubleRatchet-Lab/pull/1). Vercel Preview và Redis thực tế đang chờ phê duyệt triển khai và xác minh.

@@ -1,0 +1,84 @@
+name: Observatory verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install runtime and test dependencies
+        run: python -m pip install -r demo-monitor/backend/requirements-dev.txt
+      - name: Run original official regression suite
+        run: python -B tools/run_tests.py
+      - name: Run original supplemental suite
+        run: python -B tools/test_participants.py
+      - name: Run Observatory backend tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/project2/src:${{ github.workspace }}/demo-monitor
+        run: python -B -m unittest discover -s demo-monitor/tests -p 'test_*.py' -v
+
+  frontend:
+    name: Frontend lint, tests, types, and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: demo-monitor/frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci --prefix demo-monitor/frontend
+      - name: Lint frontend
+        run: npm run lint --prefix demo-monitor/frontend
+      - name: Test frontend
+        run: npm test --prefix demo-monitor/frontend -- --run
+      - name: Type check and production build
+        run: npm run build --prefix demo-monitor/frontend
+
+  browser:
+    name: Real Chromium workflows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: demo-monitor/frontend/package-lock.json
+      - run: python -m pip install -r demo-monitor/backend/requirements-dev.txt
+      - run: npm ci --prefix demo-monitor/frontend
+      - run: npm run build --prefix demo-monitor/frontend
+      - name: Install Playwright Chromium
+        working-directory: demo-monitor/frontend
+        run: npx playwright install --with-deps chromium
+      - name: Test the built application at both desktop sizes
+        working-directory: demo-monitor/frontend
+        env:
+          DRO_PYTHON: python
+        run: npm run test:e2e
+      - name: Test the local Vite same-origin proxy
+        working-directory: demo-monitor/frontend
+        env:
+          DRO_PYTHON: python
+        run: npm run test:e2e:dev
