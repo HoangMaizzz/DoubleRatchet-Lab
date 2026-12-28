@@ -1,0 +1,4 @@
+-r requirements.txt
+-r ../../project2/requirements.txt
+httpx2==2.18.2
+fakeredis[lua]==2.42.0
