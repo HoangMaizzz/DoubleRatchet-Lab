@@ -4,6 +4,10 @@ An interactive teaching monitor for the repository's `MessengerClient`. The brow
 
 This is a synthetic lab. Its Government Access demonstration is a fixture in the submitted protocol and is labelled **“Lab-specific key escrow — not standard Signal Double Ratchet.”** It is not a production messenger.
 
+## Public teaching demo
+
+[Open Double Ratchet Observatory](https://double-ratchet-observatory.vercel.app) without a Vercel account. Follow the [five-minute classroom demonstration](docs/live-demo.md), or choose one of 14 guided scenarios. Use synthetic messages only.
+
 ## What is included
 
 - React, TypeScript, Vite, and a responsive dark technical dashboard.
@@ -13,7 +17,7 @@ This is a synthetic lab. Its Government Access demonstration is a fixture in the
 - Ratchet Explorer, Packet Inspector, Security Lab, and Event Timeline panels.
 - Base64 and hexadecimal packet byte views, message-key and chain fingerprints, counters, skipped-key cache, state diffs, playback controls, and presentation mode.
 - Fourteen recorded guided scenarios, including simultaneous initiation (S14), plus Free Play.
-- Bounded local sessions and an encrypted Redis REST storage adapter for a future hosted deployment.
+- Bounded local sessions and an encrypted Redis REST storage adapter for the hosted educational demo.
 
 ## Requirements
 
@@ -154,9 +158,9 @@ GitHub Actions runs both Python versions, frontend lint/types/components/build, 
 - Message plaintext is at most 4096 UTF-8 bytes; packet history retains up to 128 records; the live queue holds up to 64 packets. The live transcript exposes the latest 64 entries out of at most 256 retained send/receive entries.
 - Action results are capped at 1 MiB, state responses at 2 MiB, and serialized session records at 4 MiB in either store. A transaction with an oversized result or record fails before publication.
 - Browser history retains eight recordings per workspace. The server retains two recent full action results, plus the bounded action-ID ledger for the session's lifetime.
-- Public mode requires an HTTPS Redis REST endpoint, token, and a Base64 32-byte AES-GCM encryption key. No hosted service or credentials are included. Live Redis integration has not been exercised in this workspace.
+- Public mode requires an HTTPS Redis REST endpoint, token, and a Base64 32-byte AES-GCM encryption key. Production uses a distinct session namespace, a fresh encryption key and restricted Redis ACL token; the protected Preview uses its existing namespace. Credentials are stored in Vercel Secret variables.
 - Public mode limits new sandboxes globally to 20 per fixed hour and requires actual hosted storage. The root deployment entrypoint defaults to public mode; the local run scripts set local mode explicitly.
-- Public deployment and redistribution require separate coordinator/owner authorization. See [deployment and storage](docs/deployment.md) for the remaining external gates.
+- Publication and the educational production demo were authorized. See [deployment and storage](docs/deployment.md) for deployment, recovery and operational limits.
 - The engine implements this repository's lab protocol and its known limitations. It is not Signal-compatible or a substitute for a reviewed messaging implementation.
 
 ## Technical notes

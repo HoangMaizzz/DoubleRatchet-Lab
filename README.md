@@ -56,10 +56,10 @@ Runner official áp timeout 10 giây mỗi ca và bao gồm cả test 05, 16. M�
 
 - Quan sát gói tin, ciphertext, authentication tag, bộ đếm, dấu vân tay khóa và timeline sự kiện.
 - Điều khiển chuyển phát gói tin, thử nghiệm tamper, replay, retry và 14 kịch bản có hướng dẫn cùng chế độ Free Play.
-- Chạy FastAPI và React/Vite trên máy cá nhân, với Redis REST mã hóa phiên dành cho bản Preview.
+- Chạy FastAPI và React/Vite trên máy cá nhân; bản demo hosted dùng Redis REST mã hóa phiên.
 
 Từ gốc repo trên Windows, chạy `.\demo-monitor\setup.ps1`, sau đó `.\demo-monitor\run.ps1`. Trong terminal thứ hai, chạy `npm --prefix demo-monitor/frontend ci` và `npm --prefix demo-monitor/frontend run dev`. Mở [http://127.0.0.1:5173](http://127.0.0.1:5173). Xem [hướng dẫn Observatory](demo-monitor/README.md), [thiết kế](DEMO_MONITOR_DESIGN.md) và [hướng dẫn triển khai Preview](demo-monitor/docs/deployment.md).
 
 Đây là công cụ giảng dạy dùng dữ liệu giả lập. Government Access là cơ chế escrow riêng của bài lab. Ứng dụng chỉ dùng cho mục đích học tập, không dùng để gửi tin nhắn thật.
 
-QA01 đã xác minh bản chạy cục bộ và CI của GitHub đã đạt toàn bộ kiểm tra trên Python 3.12, Python 3.14, frontend và Chromium. Theo dõi [pull request và kết quả CI](https://github.com/HoangMaizzz/DoubleRatchet-Lab/pull/1). Vercel Preview và Redis thực tế đang chờ phê duyệt triển khai và xác minh.
+QA01 đã xác minh bản chạy cục bộ và CI của GitHub đã đạt toàn bộ kiểm tra trên Python 3.12, Python 3.14, frontend và Chromium. Theo dõi [pull request và kết quả CI](https://github.com/HoangMaizzz/DoubleRatchet-Lab/pull/1). Bản demo công khai: [https://double-ratchet-observatory.vercel.app](https://double-ratchet-observatory.vercel.app). Xem [kịch bản trình diễn 5 phút](demo-monitor/docs/live-demo.md). Phiên hết hạn sau một giờ, giới hạn 20 sandbox mới mỗi giờ dùng chung với Preview và 200 thao tác mỗi sandbox; dịch vụ miễn phí có hạn mức sử dụng.
