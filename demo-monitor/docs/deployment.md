@@ -6,7 +6,7 @@ The repository root is the Vercel project root. `app.py` imports the single Fast
 
 Vercel supports FastAPI as an ASGI function, Python selection through `.python-version`, and file inclusion/exclusion patterns. The configured build command produces `demo-monitor/frontend/dist`, which FastAPI serves at `/` when present. The application's top-level middleware also protects API responses. The configured 1 MiB action and 2 MiB state caps are below the documented 4.5 MB non-streaming function response limit. See [FastAPI on Vercel](https://vercel.com/docs/frameworks/backend/fastapi), [Python runtime](https://vercel.com/docs/functions/runtimes/python), [Vercel configuration](https://vercel.com/docs/project-configuration/vercel-json), and [function limits](https://vercel.com/docs/functions/limitations).
 
-QA01 accepted the local release candidate, including both Python versions, the built frontend, real Chromium workflows, and encrypted Redis emulator tests. The coordinator confirmed publication rights for the feature branch and pull request. Actual hosted CI, an authorized Vercel Preview, and live Redis verification are tracked during REL01.
+QA01 accepted the local release candidate, including both Python versions, the built frontend, real Chromium workflows, and encrypted Redis emulator tests. The coordinator confirmed publication rights for the feature branch and pull request. REL01 published the approved source to `feat/double-ratchet-observatory` and opened [PR #1](https://github.com/HoangMaizzz/DoubleRatchet-Lab/pull/1) targeting `main`. Both hosted GitHub Actions workflows passed for the release source at `0879eb73f8075631512995b9961df20afa415899` ([push run](https://github.com/HoangMaizzz/DoubleRatchet-Lab/actions/runs/52229344852), [PR run](https://github.com/HoangMaizzz/DoubleRatchet-Lab/actions/runs/52229398034)). Each Python version passed 18 official, 11 supplemental and 29 Observatory backend tests. Frontend lint, five component tests, types, build, six built-app Chromium tests and one Vite proxy test passed. The PR checks track the current feature commit. A protected Vercel Preview and live Redis verification require the correct authorized provider configuration.
 
 ## Local production-shape check
 
@@ -60,7 +60,7 @@ After separate deployment authorization:
 7. Choose **Reset** in the Observatory to regenerate the current sandbox. The one-hour absolute session expiry remains in effect.
 8. To redeploy, select the eligible feature-branch commit and verify the deployment target is Preview. For rollback, use an earlier known-good Preview URL when available, or redeploy its approved commit as Preview. Recheck session compatibility, protection, health and send/deliver. Preserve `main` and the current production deployment.
 
-The verified local build uses the root FastAPI entrypoint and an isolated Redis emulator. Hosted CI and a protected Preview with real Redis remain to be verified.
+The verified local build and hosted GitHub CI use the root FastAPI entrypoint. Redis adapter verification uses an isolated emulator. At the REL01 GitHub integration checkpoint, Vercel project/account access and an authorized dedicated Redis instance are pending. Preview URL, deployment ID, hosted persistence, browser acceptance and hosting logs remain unverified.
 
 ## Operational limits and caveats
 

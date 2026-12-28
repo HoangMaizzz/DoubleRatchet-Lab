@@ -62,4 +62,4 @@ Từ gốc repo trên Windows, chạy `.\demo-monitor\setup.ps1`, sau đó `.\de
 
 Đây là công cụ giảng dạy dùng dữ liệu giả lập. Government Access là cơ chế escrow riêng của bài lab. Ứng dụng chỉ dùng cho mục đích học tập, không dùng để gửi tin nhắn thật.
 
-QA01 đã xác minh bản chạy cục bộ. CI của GitHub và triển khai Vercel Preview sẽ được xác minh trong REL01.
+QA01 đã xác minh bản chạy cục bộ và CI của GitHub đã đạt toàn bộ kiểm tra trên Python 3.12, Python 3.14, frontend và Chromium. Theo dõi [pull request và kết quả CI](https://github.com/HoangMaizzz/DoubleRatchet-Lab/pull/1). Vercel Preview và Redis thực tế đang chờ phê duyệt triển khai và xác minh.
