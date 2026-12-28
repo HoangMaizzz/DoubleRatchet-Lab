@@ -464,6 +464,44 @@ class TransactionAcceptanceTests(unittest.TestCase):
         with self.assertRaises(SessionExpired):
             controller.state(cookie)
 
+    def test_production_redis_namespace_and_shared_admission(self):
+        server = fakeredis.FakeRedis(decode_responses=True)
+        preview = RedisRestSessionStore("https://redis.invalid", "preview-token", secrets.token_bytes(32))
+        production = RedisRestSessionStore("https://redis.invalid", "production-token", secrets.token_bytes(32), "production")
+
+        def gateway(command):
+            result = server.execute_command(*command)
+            return "OK" if command[0] == "SET" and result is True else result
+
+        preview._command = production._command = gateway
+        controller = DemoController(preview)
+        cookie, _ = controller.create_session()
+        old = controller.session(cookie)
+        self.assertIsNone(production.get(old.session_id))
+        self.assertTrue(production.create(old))
+        self.assertNotEqual(preview._key(old.session_id), production._key(old.session_id))
+        self.assertNotEqual(server.get(preview._key(old.session_id)), server.get(production._key(old.session_id)))
+        with self.assertRaises(ValueError):
+            production._open(old.session_id, server.get(preview._key(old.session_id)))
+        production.delete(old.session_id)
+        self.assertIsNotNone(preview.get(old.session_id))
+        for _ in range(MAX_PUBLIC_CREATIONS_PER_HOUR - 1):
+            self.assertTrue(production.reserve_creation())
+        self.assertFalse(preview.reserve_creation())
+        self.assertFalse(production.reserve_creation())
+
+        settings = {"UPSTASH_REDIS_REST_URL": "https://redis.invalid", "UPSTASH_REDIS_REST_TOKEN": "token",
+                    "SESSION_ENCRYPTION_KEY": base64.b64encode(secrets.token_bytes(32)).decode(),
+                    "VERCEL_ENV": "production"}
+        with patch.dict(os.environ, settings, clear=True):
+            with self.assertRaises(RuntimeError):
+                RedisRestSessionStore.from_environment()
+            os.environ["SESSION_STORAGE_NAMESPACE"] = "production"
+            self.assertTrue(RedisRestSessionStore.from_environment()._key("id").startswith("dro:production:session:"))
+            os.environ["VERCEL_ENV"] = "preview"
+            with self.assertRaises(RuntimeError):
+                RedisRestSessionStore.from_environment()
+
     def test_expired_local_session_is_pruned_before_new_admission(self):
         store = InMemorySessionStore(maximum=1)
         controller = DemoController(store)

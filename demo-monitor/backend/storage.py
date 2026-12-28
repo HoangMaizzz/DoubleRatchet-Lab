@@ -373,9 +373,11 @@ def _validate_connection(state: dict) -> None:
 class RedisRestSessionStore:
     """Upstash/Redis REST adapter storing AES-GCM encrypted session records."""
 
-    def __init__(self, endpoint: str, token: str, encryption_key: bytes) -> None:
+    def __init__(self, endpoint: str, token: str, encryption_key: bytes, namespace: str = "preview") -> None:
         if len(encryption_key) != 32:
             raise ValueError("Hosted session encryption key must be 32 bytes")
+        if namespace not in {"preview", "production"}:
+            raise ValueError("Invalid hosted session storage namespace")
         parsed = urlsplit(endpoint)
         if (parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password
                 or parsed.query or parsed.fragment):
@@ -383,10 +385,11 @@ class RedisRestSessionStore:
         self.endpoint = endpoint.rstrip("/")
         self.token = token
         self.encryption_key = encryption_key
+        self.session_prefix = "dro:production:session:" if namespace == "production" else "dro:session:"
 
     def reserve_creation(self) -> bool:
         # A shared fixed-window admission limit keeps unauthenticated session
-        # creation bounded across independent instances. With fixed one-hour
+        # creation bounded across independent instances and both environments. With fixed one-hour
         # session expiry, at most two adjacent windows can have live records.
         hour = int(time.time()) // SESSION_TTL_SECONDS
         script = (
@@ -402,13 +405,17 @@ class RedisRestSessionStore:
         endpoint = os.environ.get("UPSTASH_REDIS_REST_URL", "")
         token = os.environ.get("UPSTASH_REDIS_REST_TOKEN", "")
         key_text = os.environ.get("SESSION_ENCRYPTION_KEY", "")
+        namespace = os.environ.get("SESSION_STORAGE_NAMESPACE", "preview")
+        environment = os.environ.get("VERCEL_ENV")
+        if environment in {"production", "preview"} and namespace != environment:
+            raise RuntimeError("Session storage namespace must match the deployment environment")
         if not endpoint or not token or not key_text:
             raise RuntimeError("Public mode requires Redis REST credentials and SESSION_ENCRYPTION_KEY")
         try:
             key = base64.b64decode(key_text, validate=True)
         except Exception as error:
             raise RuntimeError("SESSION_ENCRYPTION_KEY must be Base64 for exactly 32 bytes") from error
-        return cls(endpoint, token, key)
+        return cls(endpoint, token, key, namespace)
 
     def create(self, record: SessionRecord) -> bool:
         payload = self._seal(record)
@@ -507,9 +514,8 @@ class RedisRestSessionStore:
             raise RuntimeError("Hosted session store rejected an operation")
         return envelope.get("result")
 
-    @staticmethod
-    def _key(session_id: str) -> str:
-        return f"dro:session:{session_id}"
+    def _key(self, session_id: str) -> str:
+        return f"{self.session_prefix}{session_id}"
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
